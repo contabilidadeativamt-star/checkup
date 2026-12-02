@@ -213,7 +213,7 @@ input[type=range]{accent-color:var(--brand);width:100%}
       </div>
       <details id="cbDetails">
         <summary>Tabela de ISSQN fixo – Prefeitura de Cuiabá (sociedades uniprofissionais)</summary>
-        <p class="small">A tabela não pôde ser verificada automaticamente nesta versão: preencha os valores conforme a legislação municipal vigente (Código Tributário de Cuiabá e atos de atualização da UPF/valores), informando a fonte e a data de vigência. Enquanto vazia, o ISSQN fixo aparece como <span class="badge b-pend">pendente</span>. Os valores ficam salvos neste navegador.</p>
+        <p class="small">Valor padrão: <strong>R$ 280,65 por profissional, por mês</strong>, adotado provisoriamente pela Ativa com base na Tabela I do CTM de Cuiabá (LC nº 43/1997, alterada pelas LCs nº 484/2020 e nº 594/2025). Confirme a vigência. Se alterar aqui, a mudança fica salva só neste navegador. <button class="sec small" id="cb_reset" type="button">Restaurar padrão</button></p>
         <div class="grid">
           <div class="field"><label for="cb_unid">Os valores abaixo são</label><select id="cb_unid"><option value="mensal">mensais, por profissional</option><option value="anual">anuais, por profissional</option></select></div>
           <div class="field"><label for="cb_fonte">Fonte (lei/decreto/ato)</label><input type="text" id="cb_fonte" class="pendable" placeholder="ex.: Lei Complementar municipal nº …, art. …"></div>
@@ -247,33 +247,44 @@ input[type=range]{accent-color:var(--brand);width:100%}
         <option value="200052">200052 – Profissões intelectuais – redução de 30%</option>
         <option value="000001">000001 – Tributação integral</option>
       </select><div class="hint" id="f_cclassHint"></div></div>
-    <div class="field"><label for="f_iss">Alíquota do ISS (%) – quando não for ISS fixo</label><input type="text" id="f_iss" class="pendable" inputmode="decimal" placeholder="ex.: 2,00"></div>
+    <div class="field"><label for="f_iss" id="f_issLbl">Alíquota do ISS (%) – quando não for ISS fixo</label><input type="text" id="f_iss" class="pendable" inputmode="decimal" placeholder="ex.: 2,00"></div>
     <div class="field"><label for="f_outras">Outras compras mensais com IBS/CBS não cobertas pelos XMLs (R$)</label><input type="text" id="f_outras" inputmode="decimal" placeholder="opcional – ex.: aluguel, energia"><div class="hint">Opcional. Crédito estimado à alíquota integral.</div></div>
   </div>
 
+  <div id="regHint" class="explica"></div>
+  <label class="small" style="display:block;margin:6px 0"><input type="checkbox" id="f_comparar"> Comparar com os demais regimes (mostra os campos de todos os regimes)</label>
+  <div class="rblk" data-reg="SN SNH">
   <h3>Dados para o Simples Nacional e o Simples híbrido</h3>
   <div class="grid">
     <div class="field"><label for="sn_rbt12">Receita bruta dos últimos 12 meses – RBT12 (R$) <button class="info" data-g="RBT12" type="button">?</button></label><input type="text" id="sn_rbt12" inputmode="decimal"><div class="hint" id="sn_rbt12Hint">Se vazio, usa faturamento médio × 12 (sinalizado).</div></div>
     <div class="field"><label for="sn_folha12">Folha de salários dos últimos 12 meses – FS12 (R$) <button class="info" data-g="Fator R" type="button">?</button></label><input type="text" id="sn_folha12" class="pendable" inputmode="decimal"><div class="hint">Inclui pró-labore e FGTS (Fator R). Também usada na CPP do Anexo IV.</div></div>
     <div class="field"><label for="sn_anexo">Anexo do Simples</label><select id="sn_anexo"><option value="auto">Automático pelo Fator R (III ou V)</option><option value="III">Anexo III</option><option value="IV">Anexo IV</option><option value="V">Anexo V</option></select></div>
   </div>
-
-  <h3>Dados para o Lucro Presumido</h3>
-  <div class="grid">
-    <div class="field"><label for="lpe_pct">% da receita com serviços hospitalares (equiparação) <button class="info" data-g="Equiparação hospitalar" type="button">?</button></label><input type="text" id="lpe_pct" class="pendable" inputmode="decimal" placeholder="ex.: 100"><div class="hint">Só a receita equiparável usa presunção de 8% (IRPJ) e 12% (CSLL); o restante usa 32%.</div></div>
-    <div class="field"><label><input type="checkbox" id="lp_lc224" checked> Aplicar acréscimo de 10% nos percentuais de presunção sobre a receita anual acima de R$ 5 milhões (LC 224/2025)</label><div class="hint">Confirme a vigência e o alcance para o período analisado.</div></div>
   </div>
 
+  <div class="rblk" data-reg="LPN LPE">
+  <h3>Dados para o Lucro Presumido</h3>
+  <div class="grid">
+    <div class="field rblk" data-reg="LPE"><label for="lpe_pct">% da receita com serviços hospitalares (equiparação) <button class="info" data-g="Equiparação hospitalar" type="button">?</button></label><input type="text" id="lpe_pct" class="pendable" inputmode="decimal" placeholder="ex.: 100"><div class="hint">Só a receita equiparável usa presunção de 8% (IRPJ) e 12% (CSLL); o restante usa 32%.</div></div>
+    <div class="field"><label><input type="checkbox" id="lp_lc224" checked> Aplicar acréscimo de 10% nos percentuais de presunção sobre a receita anual acima de R$ 5 milhões (LC 224/2025)</label><div class="hint">Confirme a vigência e o alcance para o período analisado.</div></div>
+  </div>
+  </div>
+
+  <div class="rblk" data-reg="LR">
   <h3>Dados para o Lucro Real</h3>
   <div class="grid">
     <div class="field"><label for="lr_lucro">Lucro real mensal médio antes de IRPJ/CSLL (R$)</label><input type="text" id="lr_lucro" class="pendable" inputmode="decimal"></div>
     <div class="field"><label for="lr_credpc">Créditos mensais de PIS/Cofins não cumulativos hoje (R$)</label><input type="text" id="lr_credpc" inputmode="decimal"><div class="hint" id="lr_credpcHint">Prefira o valor da EFD-Contribuições. Se vazio, usa a estimativa dos XMLs (9,25%).</div></div>
   </div>
+  </div>
 </section>
 
 <!-- 3. PREMISSAS -->
 <section class="card" id="secPremissas">
-  <h2>3. Premissas da transição (2027)</h2>
+  <h2>3. Premissas</h2>
+  <h3 id="premRegTit" style="margin-top:0">Premissas do regime selecionado</h3>
+  <div id="premReg"></div>
+  <h3>Premissas da transição (2027)</h3>
   <div class="grid">
     <div class="field"><label for="p_cbsRef">Alíquota de referência da CBS (%) <button class="info" data-g="Alíquota de referência" type="button">?</button></label><input type="text" id="p_cbsRef" class="pendable" inputmode="decimal"><div class="hint">Não consta na base da RF consultada (que só tem 2026). <button class="sec small" id="btnEstCBS">Usar estimativa 8,80%</button></div><div class="hint" id="p_cbsRefFonte"></div></div>
     <div class="field"><label for="p_red01">Redução da CBS em 2027–2028 (p.p.)</label><input type="text" id="p_red01" inputmode="decimal" value="0,1"><div class="hint">ADCT, art. 127 (EC 132/2023)</div></div>
@@ -515,7 +526,8 @@ function showSup(){
 }
 
 /* ====== Tabela de ISS fixo de Cuiabá (configurável, salva no navegador) ====== */
-let CB = lsGet("rtc_cuiaba_iss") || {unid:"mensal", fonte:"", vig:"", rows:[{ate:"",valor:""}]};
+const CB_PADRAO = {unid:"mensal", fonte:"Tabela I do Código Tributário de Cuiabá (LC nº 43/1997), com alterações das LCs nº 484/2020 e nº 594/2025 – valor provisório adotado pela Ativa", vig:"", rows:[{ate:"",valor:"280,65"}]};
+let CB = (()=>{ const sv = lsGet("rtc_cuiaba_iss_v2"); return (sv && Array.isArray(sv.rows) && sv.rows.some(r=>pBR(r.valor))) ? sv : JSON.parse(JSON.stringify(CB_PADRAO)); })();
 function cbRender(){
   $("cb_unid").value = CB.unid||"mensal"; $("cb_fonte").value = CB.fonte||""; $("cb_vig").value = CB.vig||"";
   $("cb_rows").innerHTML = CB.rows.map((r,i)=>`<tr><td><input type="text" data-i="${i}" data-k="ate" value="${esc(r.ate)}" style="width:110px" inputmode="numeric"></td><td><input type="text" data-i="${i}" data-k="valor" value="${esc(r.valor)}" style="width:140px" inputmode="decimal" class="${r.valor?"":"is-pend"}"></td><td><button class="sec small" data-del="${i}">remover</button></td></tr>`).join("");
@@ -528,12 +540,12 @@ function issFixoCuiaba(n){
   // retorna {v, obs, pend}
   const rows = CB.rows.map(r=>({ate:pBR(r.ate), valor:pBR(r.valor)})).filter(r=>r.valor!==null && !isNaN(r.valor));
   if (!rows.length) return {v:null, pend:"tabela de ISSQN fixo de Cuiabá não preenchida (valor, fonte e vigência)"};
-  if (!CB.fonte || !CB.vig) return {v:null, pend:"tabela de ISSQN fixo de Cuiabá sem fonte e/ou data de vigência"};
+  if (!CB.fonte) return {v:null, pend:"tabela de ISSQN fixo de Cuiabá sem fonte"};
   rows.sort((a,b)=>(a.ate===null?1e12:a.ate)-(b.ate===null?1e12:b.ate));
   const fx = rows.find(r => r.ate===null || isNaN(r.ate) || n <= r.ate);
   if (!fx) return {v:null, pend:`nº de profissionais (${n}) acima das faixas da tabela de Cuiabá`};
   const porProf = CB.unid==="anual" ? fx.valor/12 : fx.valor;
-  return {v: porProf*n, obs:`${n} profissional(is) × ${brl(porProf)}/mês – fonte: ${CB.fonte}, vigência desde ${new Date(CB.vig+"T12:00").toLocaleDateString("pt-BR")}`};
+  return {v: porProf*n, obs:`${n} profissional(is) × ${brl(porProf)}/mês – fonte: ${CB.fonte}; vigência ${CB.vig ? "desde "+new Date(CB.vig+"T12:00").toLocaleDateString("pt-BR") : "a confirmar"}`};
 }
 
 /* ====== 4. Leitura de XML ====== */
@@ -1055,8 +1067,10 @@ function tableLines(res, F){
   return `<table><thead><tr><th>Tributo</th><th class="n">Atual (mensal)</th><th class="n">2027 (mensal)</th><th class="n">Diferença</th></tr></thead><tbody>${rows}
     <tr class="tot"><td>Total</td><td class="n ${t.a===null?"pend":""}">${brl(t.a)}${p(t.a)}</td><td class="n ${t.b===null?"pend":""}">${brl(t.b)}${p(t.b)}</td><td class="n ${({pend:"pend",up:"up",down:"down",neu:""})[cls3(t.d,F)]}">${t.d===null?"pendente":brl(t.d)}${(t.d!==null&&F)?`<br><span class="small">${t.d>=0?"+":""}${fmtN(t.d/F*100)} p.p.</span>`:""}</td></tr></tbody></table>`;
 }
+function regsVisiveis(P){ return ($("f_comparar").checked || !P.regime) ? Object.keys(REGIMES) : [P.regime]; }
 function matrixHTML(P, all){
-  const rows = Object.keys(REGIMES).map(k => {
+  const ks = regsVisiveis(P);
+  const rows = ks.map(k => {
     const r = all[k], t = totals(r), F = P.F;
     const ca = (t.a===null||!F)?null:t.a/F*100, cb=(t.b===null||!F)?null:t.b/F*100;
     const pendU = [...new Set(r.pend)];
@@ -1067,7 +1081,7 @@ function matrixHTML(P, all){
       <td>${badgeDiff(t.d,F)}${pendU.length?`<br><span class="small">Pendente: ${pendU.map(esc).join("; ")}</span>`:""}</td></tr>`;
   }).join("");
   return `<table><thead><tr><th>Regime</th><th class="n">Carga atual</th><th class="n">Carga 2027</th><th class="n">Diferença</th><th>Sinalização</th></tr></thead><tbody>${rows}</tbody></table>
-   <p class="small">Valores mensais; percentuais sobre o faturamento médio informado. Regimes não selecionados são simulados com os mesmos dados para comparação.</p>`;
+   <p class="small">Valores mensais; percentuais sobre o faturamento médio informado.${ks.length>1?" Regimes não selecionados são simulados com os mesmos dados para comparação.":" Para simular os demais regimes, marque “Comparar com os demais regimes” no item 2."}</p>`;
 }
 function semCreditoHTML(P){
   const sem = P.cls.filter(({c}) => c.status==="nao" || c.status==="limitado");
@@ -1078,8 +1092,43 @@ function semCreditoHTML(P){
    <div class="scroll" style="max-height:320px"><table><thead><tr><th>Fornecedor</th><th>Produto / serviço</th><th>NCM / serviço</th><th class="n">Valor</th><th>Motivo</th></tr></thead><tbody>${
    sem.map(({it,c})=>`<tr><td>${esc(it.forn)}<br><span class="small">${esc(fmtCNPJ(it.fornC))}</span></td><td>${esc(it.desc)}</td><td>${esc(it.ncm)}</td><td class="n">${brl(it.valor)}</td><td>${esc(c.motivo)}</td></tr>`).join("")}</tbody></table></div>`;
 }
+const REG_FORN = {SN:"Simples Nacional",SNX:"Simples (excesso de sublimite)",MEI:"MEI",RN:"Regime normal","?":"não identificado"};
+function fornecData(P){
+  const g = {};
+  for (const {it,c} of P.cls){
+    const k = it.fornC||it.forn;
+    g[k] = g[k] || {nome:it.forn, cnpj:it.fornC, reg:it.regForn, val:0, cred:0, pend:false, sem:0, mot:new Map()};
+    const f = g[k]; f.val += it.valor;
+    if (c.cbsC===null) f.pend = true; else f.cred += c.cbsC + c.ibsC;
+    if (c.status!=="credita"){ f.sem += it.valor; const m = (c.motivo||"").split(":")[0]; f.mot.set(m, (f.mot.get(m)||0)+it.valor); }
+  }
+  const lista = Object.values(g).map(f => {
+    f.sit = f.pend ? "pend" : f.sem <= 0.005 ? "gera" : f.cred <= 0.005 ? (f.reg==="SN"||f.reg==="SNX" ? "limitado" : "nao") : "parcial";
+    f.mes = (f.pend || !P.meses) ? null : f.cred / P.meses;
+    f.motivos = [...f.mot.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]).filter(Boolean).slice(0,2);
+    return f;
+  });
+  const ordem = {nao:0, limitado:1, parcial:2, gera:3, pend:4};
+  return lista.sort((a,b)=> (ordem[a.sit]-ordem[b.sit]) || (b.val-a.val));
+}
+const SIT_FORN = {gera:'<span class="badge b-down">gera crédito</span>', parcial:'<span class="badge b-pend">crédito parcial</span>', limitado:'<span class="badge b-pend">crédito limitado</span>', nao:'<span class="badge b-up">não gera crédito</span>', pend:'<span class="badge b-pend">pendente</span>'};
+function fornecTable(P, scroll){
+  const L = fornecData(P);
+  const tot = L.reduce((a,f)=>a+f.val,0), totC = L.some(f=>f.pend) ? null : L.reduce((a,f)=>a+f.cred,0);
+  const t = `<table><thead><tr><th>Fornecedor</th><th>Regime</th><th class="n">Compras no período</th><th class="n">Crédito IBS/CBS no período</th><th class="n">Crédito por mês</th><th>Situação</th></tr></thead><tbody>${
+    L.map(f=>`<tr><td>${esc(f.nome)}<br><span class="small">${esc(fmtCNPJ(f.cnpj))}</span></td><td>${REG_FORN[f.reg]}</td><td class="n">${brl(f.val)}</td><td class="n ${f.sit==="nao"||f.sit==="limitado"?"up":""}">${f.pend?"pendente":brl(f.cred)}</td><td class="n">${brl(f.mes)}</td><td>${SIT_FORN[f.sit]}${f.motivos.length?`<br><span class="small">${f.motivos.map(esc).join("; ")}</span>`:""}</td></tr>`).join("")}
+    <tr class="tot"><td colspan="2">Total</td><td class="n">${brl(tot)}</td><td class="n">${brl(totC)}</td><td class="n">${totC===null||!P.meses?"pendente":brl(totC/P.meses)}</td><td></td></tr></tbody></table>`;
+  return scroll ? `<div class="scroll" style="max-height:360px">${t}</div>` : t;
+}
+function fornecSemCredito(P){
+  const L = fornecData(P).filter(f=>f.sit==="nao"||f.sit==="limitado");
+  if (!L.length) return "<p>Todos os fornecedores analisados geram crédito, ao menos em parte.</p>";
+  return `<p>${L.length} fornecedor(es) <strong>não geram crédito</strong> ou têm crédito limitado no novo modelo, somando ${brl(L.reduce((a,f)=>a+f.val,0))} em compras no período:</p><ul class="alertas">${
+    L.map(f=>`<li><strong>${esc(f.nome)}</strong> (${esc(fmtCNPJ(f.cnpj))}, ${REG_FORN[f.reg]}) – ${brl(f.val)}: ${f.motivos.map(esc).join("; ")||"sem crédito"}</li>`).join("")}</ul>`;
+}
 function fornecHTML(P){
   if (!ITEMS.length) return '<p class="small">Nenhum XML carregado.</p>';
+  return fornecSemCredito(P) + fornecTable(P, true);
   const g = {};
   for (const {it,c} of P.cls){
     const k = it.fornC||it.forn; g[k] = g[k] || {nome:it.forn, cnpj:it.fornC, reg:it.regForn, val:0, cred:0, pend:false, sem:0};
@@ -1139,10 +1188,64 @@ function render(){
   $("lr_credpcHint").textContent = "Prefira o valor da EFD-Contribuições. " + (P.lrCredPC===null ? (P.pcEst!=null ? `Estimativa pelos XMLs: ${brl(P.pcEst)}/mês.` : "Sem XMLs: fica pendente.") : "");
   $("sn_rbt12Hint").textContent = P.rbt12Deriv ? `Vazio: usando faturamento médio × 12 = ${brl(P.rbt12)} (sinalizado).` : "Se vazio, usa faturamento médio × 12 (sinalizado).";
   $("relatorio").innerHTML = reportHTML(P, all);
-  renderWaterfall(P, all); renderSens(P); renderNav(P, all);
+  aplicarRegimeUI(P); renderWaterfall(P, all); renderSens(P); renderNav(P, all);
   const cr = val("p_cbsRef"); if (cr!==null && document.activeElement!==$("p_cbsSlider")) $("p_cbsSlider").value = cr;
   $("p_cbsSliderV").textContent = cr===null ? "pendente" : fmtN(cr)+"%";
   saveState();
+}
+
+/* ====== Premissas do regime selecionado ====== */
+function premRegime(P){
+  const reg = P.regime; if (!reg) return [];
+  const rows = [["Regime", REGIMES[reg]]];
+  const red = P.red===null ? null : fmtN(P.red,0)+"%";
+  if (reg==="SN" || reg==="SNH"){
+    const b = snBase(P);
+    rows.push(["RBT12", P.rbt12===null?null:brl(P.rbt12)+(P.rbt12Deriv?" (faturamento médio × 12)":"")]);
+    rows.push(["Fator R (folha 12 meses ÷ RBT12)", (P.folha12===null||!P.rbt12)?null:pct(P.folha12/P.rbt12*100)+(P.folha12/P.rbt12>=0.28?" ≥ 28%":" < 28%")]);
+    rows.push(["Anexo e faixa", b.anexo?`Anexo ${b.anexo}, ${b.faixa}ª faixa${P.anexoSel==="auto"?" (definido pelo Fator R)":""}`:null]);
+    rows.push(["Alíquota nominal / parcela a deduzir", b.anexo?`${pct(b.nom)} / ${brl(b.pd)}`:null]);
+    rows.push(["Alíquota efetiva do DAS", b.anexo?pct(b.ef,4):null]);
+    if (b.pctTrib) rows.push(["Repartição da alíquota efetiva", Object.entries(b.pctTrib).map(([k,v])=>`${k==="COFINS"?"Cofins":k} ${fmtN(v,3)}%`).join(" · ")]);
+    rows.push(["Em 2027 (DAS)", reg==="SN" ? "Parcela de PIS + Cofins do DAS passa a ser CBS; alíquota total mantida" : "DAS sem a parcela de CBS (antes PIS + Cofins); IBS/CBS apurados fora do DAS"]);
+    if (reg==="SNH") rows.push(["IBS/CBS no regime regular (2027)", P.R.cbs===null||red===null?null:`CBS ${pct(P.R.cbs*(1-P.red/100),4)} + IBS ${pct((P.R.ibsUF+P.R.ibsMun)*(1-P.red/100),4)} (redução de ${red}), com crédito integral das compras`]);
+    if (P.sup==="sim") rows.push(["ISS fixo", "Não se aplica ao Simples Nacional (ISS dentro do DAS)"]);
+  } else if (reg==="LPN" || reg==="LPE"){
+    let pres = "IRPJ 32% · CSLL 32% da receita";
+    if (reg==="LPE") pres = P.lpePct===null ? null : `Sobre ${fmtN(P.lpePct,0)}% da receita (serviços hospitalares): IRPJ 8% · CSLL 12%; restante: 32% · 32%`;
+    rows.push(["Presunção do lucro", pres]);
+    const lc = P.lc224 && P.F!==null && P.F*12>5e6;
+    rows.push(["LC 224/2025 (acréscimo de 10% acima de R$ 5 mi/ano)", !P.lc224 ? "Desativado" : P.F===null ? null : lc ? "Aplicado sobre a parcela da receita anual acima de R$ 5 mi" : "Não se aplica (receita anual até R$ 5 mi)"]);
+    rows.push(["IRPJ", "15% sobre a base presumida + adicional de 10% sobre o que exceder R$ 20 mil/mês"]);
+    rows.push(["CSLL", "9% sobre a base presumida"]);
+    rows.push(["PIS/Cofins hoje", "Cumulativos: 0,65% + 3% sobre a receita, sem crédito"]);
+    rows.push(["IBS/CBS em 2027", P.R.cbs===null||red===null?null:`CBS ${pct(P.R.cbs*(1-P.red/100),4)} + IBS ${pct((P.R.ibsUF+P.R.ibsMun)*(1-P.red/100),4)} (redução de ${red}), não cumulativos, com crédito das compras`]);
+    rows.push(["ISS", P.sup==="sim" ? "ISSQN fixo de sociedade uniprofissional" : P.aliqISS===null ? null : pct(P.aliqISS)+" sobre o faturamento"]);
+  } else if (reg==="LR"){
+    rows.push(["Lucro real mensal informado", P.lrLucro===null?null:brl(P.lrLucro)]);
+    rows.push(["IRPJ / CSLL", "15% + adicional de 10% acima de R$ 20 mil/mês / 9% sobre o lucro"]);
+    rows.push(["PIS/Cofins hoje", "Não cumulativos: 1,65% + 7,6%, com créditos"]);
+    rows.push(["Créditos de PIS/Cofins hoje", P.lrCredPC!==null ? brl(P.lrCredPC)+"/mês (informado)" : (P.pcEst!=null ? brl(P.pcEst)+"/mês (estimado pelos XMLs)" : null)]);
+    rows.push(["IBS/CBS em 2027", P.R.cbs===null||red===null?null:`CBS ${pct(P.R.cbs*(1-P.red/100),4)} + IBS ${pct((P.R.ibsUF+P.R.ibsMun)*(1-P.red/100),4)} (redução de ${red}), com crédito das compras`]);
+    rows.push(["Lucro em 2027", "Lucro atual + PIS/Cofins líquidos, que deixam de ser despesa"]);
+    rows.push(["ISS", P.sup==="sim" ? "ISSQN fixo de sociedade uniprofissional" : P.aliqISS===null ? null : pct(P.aliqISS)+" sobre o faturamento"]);
+  }
+  return rows;
+}
+function premRegimeHTML(P){
+  const rows = premRegime(P);
+  if (!rows.length) return `<p class="small">${PEND} Selecione o regime no item 2 para ver as premissas usadas na análise.</p>`;
+  return `<table>${rows.map(([k,v])=>`<tr><th style="width:34%">${esc(k)}</th><td>${v===null?PEND:esc(v)}</td></tr>`).join("")}</table>`;
+}
+function aplicarRegimeUI(P){
+  const reg = P.regime, all = $("f_comparar").checked || !reg;
+  document.querySelectorAll(".rblk").forEach(el => { el.classList.toggle("hidden", !all && !el.dataset.reg.split(" ").includes(reg)); });
+  const lpe = document.querySelector('.field.rblk[data-reg="LPE"]'); if (lpe) lpe.classList.toggle("hidden", !(all || reg==="LPE"));
+  $("regHint").innerHTML = !reg ? "Selecione o regime para ver só os dados necessários para ele." :
+    `Mostrando os dados de <strong>${esc(REGIMES[reg])}</strong>.` + (all ? " Os campos dos demais regimes também estão visíveis para a comparação." : "");
+  $("f_issLbl").textContent = (reg==="SN"||reg==="SNH") ? "Alíquota do ISS (%) – só se o RBT12 passar de R$ 3,6 mi (ISS fora do DAS)" : "Alíquota do ISS (%) – quando não for ISS fixo";
+  $("premReg").innerHTML = premRegimeHTML(P);
+  $("premRegTit").textContent = reg ? `Premissas do regime selecionado – ${REGIMES[reg]}` : "Premissas do regime selecionado";
 }
 
 /* ====== Relatório ====== */
@@ -1159,7 +1262,7 @@ function reportHTML(P, all){
       const dir = cls3(t.d,F);
       resumo = `<p>No regime <strong>${esc(REGIMES[reg])}</strong>, a carga tributária mensal estimada passa de <strong>${brl(t.a)}</strong> (${pct(t.a/F*100)} do faturamento) para <strong>${brl(t.b)}</strong> (${pct(t.b/F*100)}) a partir de 2027, ${dir==="up"?"um <strong>aumento</strong>":dir==="down"?"uma <strong>redução</strong>":"variação pouco relevante"} de ${brl(Math.abs(t.d))} por mês (${brl(Math.abs(t.d*12))} por ano; ${fmtN(Math.abs(t.d/F*100))} p.p. do faturamento).</p>`;
     } else resumo = `<p>${PEND} O comparativo do regime ${esc(REGIMES[reg])} está incompleto: ${[...new Set([...P.pend,...res.pend])].map(esc).join("; ")}.</p>`;
-    const comp = Object.keys(REGIMES).map(k=>({k,t:totals(all[k])})).filter(x=>x.t.b!==null);
+    const comp = regsVisiveis(P).map(k=>({k,t:totals(all[k])})).filter(x=>x.t.b!==null);
     if (comp.length>1){ const best = comp.sort((a,b)=>a.t.b-b.t.b)[0]; resumo += `<p>Entre os regimes simulados com dados completos, o de menor carga estimada em 2027 é <strong>${esc(REGIMES[best.k])}</strong> (${brl(best.t.b)}/mês). A escolha de regime depende também de requisitos legais, prazos de opção e efeitos não incluídos nesta estimativa.</p>`; }
     if (ITEMS.length && P.credCBS!==null){
       const sem = P.cls.filter(({c})=>c.status!=="credita").reduce((a,x)=>a+x.it.valor,0);
@@ -1178,7 +1281,8 @@ function reportHTML(P, all){
     ["Créditos de IBS/CBS nas compras (mês)", P.credCBS===null?null:brl(P.credCBS+P.credIBS)],
     ["Base normativa e de cálculo", `EC 132/2023, LC 214/2025, LC 123/2006; calculadora RF regime regular (commit ${RF_META.commit.slice(0,7)}, base ${RF_META.dbVer})`]
   ];
-  const premT = `<table>${prem.map(([k,v])=>`<tr><th style="width:34%">${esc(k)}</th><td>${v===null?PEND:esc(v)}</td></tr>`).join("")}</table>`;
+  const premRegT = premRegime(P);
+  const premT = (premRegT.length?`<table>${premRegT.map(([k,v])=>`<tr><th style="width:34%">${esc(k)}</th><td>${v===null?PEND:esc(v)}</td></tr>`).join("")}</table><p></p>`:"") + `<table>${prem.map(([k,v])=>`<tr><th style="width:34%">${esc(k)}</th><td>${v===null?PEND:esc(v)}</td></tr>`).join("")}</table>`;
   const pendAll = [...new Set([...P.pend, ...(reg?all[reg].pend:[])])];
   const obs = txt("rep_obs");
   const semRows = P.cls.filter(({c})=>c.status==="nao"||c.status==="limitado");
@@ -1190,7 +1294,8 @@ function reportHTML(P, all){
     <h2>Resumo</h2>${resumo}${obs?`<p>${esc(obs)}</p>`:""}
     <h2>Dados cadastrais</h2>${cadT}
     ${det}
-    <h2>Comparativo entre regimes (mensal)</h2>${matrixHTML(P, all)}
+    ${regsVisiveis(P).length>1?`<h2>Comparativo entre regimes (mensal)</h2>${matrixHTML(P, all)}`:""}
+    ${ITEMS.length?`<h2>Créditos por fornecedor</h2>${fornecSemCredito(P)}${fornecTable(P,false)}`:""}
     <h2>Compras sem crédito ou com crédito limitado</h2>${semT}
     <h2>Premissas</h2>${premT}
     ${pendAll.length?`<h2>Pendências</h2><ul class="alertas">${pendAll.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}
@@ -1257,7 +1362,7 @@ function renderFontes(){
     ["Lucro Presumido normal e com equiparação hospitalar (32%/8%/12%), adicional de IRPJ, LC 224/2025", "Legislação do IRPJ/CSLL; fora do escopo da base RF", B.nv],
     ["Lucro Real (PIS/Cofins não cumulativos e IRPJ/CSLL sobre o lucro informado)", "Legislação do IRPJ/CSLL e Leis 10.637/2002 e 10.833/2003; fora do escopo da base RF", B.nv],
     ["Bens de uso e consumo pessoal sem crédito (bebidas alcoólicas, tabaco, joias, armas, arte etc.)", "LC 214/2025, art. 57; identificação aproximada por NCM", B.ad],
-    ["ISSQN fixo de sociedades uniprofissionais – Cuiabá", CB.fonte ? `Tabela informada: ${CB.fonte}, vigência ${CB.vig||"?"}` : "Tabela municipal não verificada; preenchimento manual", CB.fonte&&CB.vig ? B.ad : B.pd],
+    ["ISSQN fixo de sociedades uniprofissionais – Cuiabá", CB.fonte ? `${CB.fonte}; vigência ${CB.vig||"a confirmar"}` : "Tabela municipal não verificada; preenchimento manual", CB.fonte ? B.ad : B.pd],
     ["Dados cadastrais por CNPJ", "BrasilAPI / CNPJ.ws (dados públicos da RFB); preenchimento manual se indisponível", B.nv]
   ];
   $("fontesBody").innerHTML = rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${r[2]}</td></tr>`).join("");
@@ -1281,7 +1386,7 @@ document.addEventListener("input", e => {
 document.addEventListener("change", e => {
   if (e.target.name==="sup"){ showSup(); later(); }
   if (e.target.dataset && e.target.dataset.ov){ const v=e.target.value; if (v==="auto") delete OVERRIDES[e.target.dataset.ov]; else OVERRIDES[e.target.dataset.ov]=v; render(); }
-  if (["f_regime","f_cclass","sn_anexo","p_preco","lp_lc224","x_credZero","x_filtro"].includes(e.target.id)){ if(e.target.id==="f_cclass") $("f_cclassHint").textContent=""; later(); }
+  if (["f_regime","f_cclass","sn_anexo","p_preco","lp_lc224","x_credZero","x_filtro","f_comparar"].includes(e.target.id)){ if(e.target.id==="f_cclass") $("f_cclassHint").textContent=""; later(); }
 });
 $("c_cnpj").addEventListener("keydown", e => { if (e.key==="Enter") consultaCNPJ(); });
 $("btnConsulta").onclick = consultaCNPJ;
@@ -1302,9 +1407,10 @@ $("btnPrint").onclick = async () => {
   try { window.print(); } catch(e){ aviso("Impressão indisponível aqui: use “Baixar relatório” e imprima o arquivo.", false); }
 };
 $("btnDownload").onclick = downloadReport;
+$("cb_reset").onclick = () => { CB = JSON.parse(JSON.stringify(CB_PADRAO)); try{ localStorage.removeItem("rtc_cuiaba_iss_v2"); }catch(e){} cbRender(); $("cb_msg").textContent="Padrão restaurado."; renderFontes(); render(); };
 $("cb_add").onclick = () => { cbRead(); CB.rows.push({ate:"",valor:""}); cbRender(); };
 $("cb_rows").addEventListener("click", e => { if (e.target.dataset.del!==undefined){ cbRead(); CB.rows.splice(+e.target.dataset.del,1); if(!CB.rows.length) CB.rows.push({ate:"",valor:""}); cbRender(); } });
-$("cb_save").onclick = () => { cbRead(); lsSet("rtc_cuiaba_iss", CB); $("cb_msg").textContent = "Tabela salva neste navegador."; cbRender(); refreshPend(); renderFontes(); render(); };
+$("cb_save").onclick = () => { cbRead(); lsSet("rtc_cuiaba_iss_v2", CB); $("cb_msg").textContent = "Tabela salva neste navegador."; cbRender(); refreshPend(); renderFontes(); render(); };
 
 
 /* ====== Didática: glossário, linha do tempo, cascata, sensibilidade, navegação, notícias ====== */
